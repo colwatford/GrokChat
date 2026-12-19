@@ -1,0 +1,9 @@
+Event Process
+
+First Player for the season
+1. Roll a dice for the event
+2. Show event to all players
+3. Any Player chooses to play a ChooseMicroOrMacro or roll again
+4. Stock Sectors updated
+5. If a ChooseMicroOrMacro is blocked, the first roll of the die is used to select the event
+6. All players can choose to play a stock switch influence card 

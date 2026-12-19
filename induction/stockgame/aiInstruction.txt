@@ -1,0 +1,39 @@
+write a react program using Typescript.
+
+given the types
+export type StockGameDevSetup = {
+    id : number
+    setupName : String  
+    stockSector : StockSector []
+}
+
+
+export type Stock = {
+    id : number
+    name : string
+    stockSectorName : string
+    priceBandValues : number []
+}
+
+export type StockSector = {
+    id : number
+    name : String
+    colour : String
+	stocks : Stock []
+    priceRanges : StockSectorPriceBand []
+}
+
+export type StockSectorPriceBand = {
+    id : number
+    key : number
+    multiplier : number
+}
+
+the priceBandValues array of Stocks is fixed at a length of 7 and will begin from -3 to 3
+
+the priceRanges of StockSector is fixed at a length of 7 and will begin from -3 to 3
+
+Write a program that fetches StockGameDevSetup from an api at http://localhost:8080/setup/devSetup
+
+Then render a table for each Stock within a StockSector so that each Stock can edit its name and the priceBandValues and the StockSector can edit its name, colour and the priceRanges and multiplier.
+

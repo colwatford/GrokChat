@@ -1,0 +1,10 @@
+
+{ "campaignMapDatas" : [
+
+{ "campaignLevel" : 1 ,"index" : 1,"campaingnCoordsType" : "LAND","mapX" : 400,"mapY" : 218},
+{ "campaignLevel" : 1 ,"index" : 2,"campaingnCoordsType" : "MEET","mapX" : 313,"mapY" : 278},
+{ "campaignLevel" : 1 ,"index" : 3,"campaingnCoordsType" : "TABLE","mapX" : 264,"mapY" : 210},
+{ "campaignLevel" : 1 ,"index" : 4,"campaingnCoordsType" : "SEAT","mapX" : 256,"mapY" : 210},
+{ "campaignLevel" : 1 ,"index" : 5,"campaingnCoordsType" : "COMPLETE","mapX" : 221,"mapY" : 291}
+
+]}

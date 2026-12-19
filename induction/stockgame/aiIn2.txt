@@ -1,0 +1,51 @@
+write a react program using Typescript and next.js
+
+given the type player, the default data is 
+{
+  "players": [
+    {
+      "name": "Random Behaviour",
+      "aiRandom": true,
+      "aiBuyLevel": 0,
+      "aiSellLevel": 0,
+      "aiPreferedSector": "",
+      "hideAi": false,
+      "ai": true
+    },
+    {
+      "name": "Buy bottom - Sell top",
+      "aiRandom": false,
+      "aiBuyLevel": 1,
+      "aiSellLevel": 1,
+      "aiPreferedSector": "",
+      "hideAi": false,
+      "ai": true
+    },
+    {
+      "name": "Buy close bottom - Sell top",
+      "aiRandom": false,
+      "aiBuyLevel": 2,
+      "aiSellLevel": 1,
+      "aiPreferedSector": "",
+      "hideAi": false,
+      "ai": true
+    },
+    {
+      "name": "Buy low - sell higher",
+      "aiRandom": false,
+      "aiBuyLevel": 1,
+      "aiSellLevel": 0,
+      "aiPreferedSector": "",
+      "hideAi": true,
+      "ai": true
+    }
+  ]
+}
+
+attempt to fetch the players from a url, on error then return the default data.
+
+render the player data in a table so that each field is editable.
+allow the user to add a new player to the list or to delete a player
+
+Show a button so that the user can submit the new player data to a url
+
