@@ -1,0 +1,9 @@
+{ "stockSectors" : [
+{ "id" : 1 , "name" : "Finance" , "langCode" : "sectorFinance" , "order" : 50 , "colour" : "eb344f"},
+{ "id" : 2 , "name" : "Technology" , "langCode" : "Technology" , "order" : 100 , "colour" : "34eb6b"},
+{ "id" : 3 , "name" : "Energy" , "langCode" : "Energy" , "order" : 150 , "colour" : "7deb34"},
+{ "id" : 4 , "name" : "Medicine" , "langCode" : "Medicine" , "order" : 200 , "colour" : "bef6f8"},
+{ "id" : 5 , "name" : "Retail" , "langCode" : "Retail" , "order" : 250 , "colour" : "fff5d1"},
+{ "id" : 6 , "name" : "Real Estate" , "langCode" : "Real Estate" , "order" : 300 , "colour" : "eb344f"},
+{ "id" : 7 , "name" : "Mining" , "langCode" : "Mining" , "order" : 350 , "colour" : "f9e6e8"}
+]}
