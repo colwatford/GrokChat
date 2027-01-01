@@ -1,10 +1,12 @@
 
 { "campaignMapDatas" : [
 
-{ "campaignLevel" : 1 ,"index" : 1,"campaingnCoordsType" : "LAND","mapX" : 400,"mapY" : 218},
-{ "campaignLevel" : 1 ,"index" : 2,"campaingnCoordsType" : "MEET","mapX" : 313,"mapY" : 278},
-{ "campaignLevel" : 1 ,"index" : 3,"campaingnCoordsType" : "TABLE","mapX" : 264,"mapY" : 210},
-{ "campaignLevel" : 1 ,"index" : 4,"campaingnCoordsType" : "SEAT","mapX" : 256,"mapY" : 210},
-{ "campaignLevel" : 1 ,"index" : 5,"campaingnCoordsType" : "COMPLETE","mapX" : 221,"mapY" : 291}
+{ "campaignLevel" : 1 ,"index" : 1,"campaignCoordsType" : "LAND","pointKey" : "land","mapX" : 400,"mapY" : 218,"rotY" : 200},
+{ "campaignLevel" : 1 ,"index" : 2,"campaignCoordsType" : "MEET","pointKey" : "meet","mapX" : 313,"mapY" : 278,"rotY" : 30},
+{ "campaignLevel" : 1 ,"index" : 3,"campaignCoordsType" : "TABLE","pointKey" : "table","mapX" : 264,"mapY" : 210,"rotY" : 0},
+{ "campaignLevel" : 1 ,"index" : 4,"campaignCoordsType" : "SEAT","pointKey" : "seat","mapX" : 256,"mapY" : 210,"rotY" : 0},
+{ "campaignLevel" : 1 ,"index" : 5,"campaignCoordsType" : "COMPLETE","pointKey" : "complete","mapX" : 221,"mapY" : 291,"rotY" : 90},
+{ "campaignLevel" : 1 ,"index" : 6,"campaignCoordsType" : "MARK","pointKey" : "rat_bin","mapX" : 330,"mapY" : 300,"rotY" : 300},
+{ "campaignLevel" : 1 ,"index" : 7,"campaignCoordsType" : "MARK","pointKey" : "path_mid","mapX" : 288,"mapY" : 244,"rotY" : 0}
 
 ]}
