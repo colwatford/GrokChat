@@ -49,3 +49,16 @@ target/
 *.tmp
 Thumbs.db
 .DS_Store
+
+# Game runtime output. BoardGame_up / BoardGame3d use this repo's stockgame
+# folder (-Dstockgame.dir) and write saves, stats, logs, and older config copies
+# there. Keep source data tracked: stockgame/imports/, stockgame/campaigns/,
+# and the JSON the spreadsheet converter (exportGameData) writes.
+stockgame/gameSaves/
+stockgame/stats/
+stockgame/jsonFiles/
+stockgame/logs/
+stockgame/gameStats/
+stockgame/gameFiles/
+stockgame/config/gameSetup.json
+stockgame/config/gameInit.json
