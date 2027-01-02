@@ -14,7 +14,7 @@ replay_pid*
 *.zip
 *.tar.gz
 *.rar
-# Keep Gradle wrapper JARs trackable (including BearlyLevels/)
+# Keep Gradle wrapper JARs trackable
 !**/gradle/wrapper/gradle-wrapper.jar
 
 # Build output
