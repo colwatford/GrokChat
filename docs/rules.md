@@ -13,7 +13,7 @@ It draws on three sources:
 - **The game data.** This is `stockgame/imports/` in GrokChat, which is the true source of card data.
 - **Harvey's intended rules.** These come from the **Rules** tab of `induction/game spreadsheet/Trader Board Game Spreadsheet.xlsx`, plus notes on the Playtests tab and `README.md`. The spreadsheet's Event, Influence and Stocks sheets are not used for card data. The card sources are `Stock_Dad` and `Influence_2_Dad ` (that name has a trailing space).
 
-Each rule below says what the server does today. Where Harvey's rules differ, the difference is shown in a line starting **"Harvey's rules:"**.
+Each rule below says what the server does today. Where Harvey's rules differ, the difference is shown in a line starting **"Harvey's rules:"**. Setup in section 2.1 follows Harvey's setup wording. What the current game does differently is listed under **Differences from the current game**.
 
 Code locations are listed in the [Appendix](#appendix-code-references) as [A1], [A2] and so on, so the rules themselves stay easy to read.
 
@@ -25,19 +25,54 @@ StakeHolder events are for campaign 2. They are kept out of the core rules and d
 
 ### 2.1 Setup
 
+The printed setup spread is [docs/setup-spread.html](setup-spread.html), with a PDF at [docs/setup-spread.pdf](setup-spread.pdf) and a preview at [docs/setup-spread.png](setup-spread.png). The left page is the table laid out for a 4-trader first game. The right page has these steps, the starting-money box, and the season-length table.
+
+Harvey's setup text is used verbatim, with two typo fixes: "faced down" is written "face down" in step 2 and in step 5. Step 4 is left without a final full stop, as in the source text.
+
+1. Place the Stock Market Board in the middle and place the Sector Markers on the 'Base Price' of each sector.
+2. Shuffle each Event Card deck separately and lay the decks face down.
+3. Shuffle the Stock Card deck and deal out 1 high risk, 1 medium risk and 2 low risk stock cards face-up to each trader. If an excess stock card is revealed, replace it back into the bottom of the deck.
+4. Lay the remaining Stock Card deck face down and turn over the top 3 Stock Cards to create the Stockbroker
+5. Shuffle the Influence Cards and give each trader 2 influence cards face down.
+6. Lay the remaining Influence Card deck face down.
+7. Give each trader a corrupt tracker and counter. All traders place the corrupt counter on stage 0.
+8. Give each trader tokens. 1st Game: £15m each, Bullish Game: £10m each, Bearish Game: £5m each.
+
+**Starting money.** 1st game: £15m. Bullish game: £10m. Bearish game: £5m.
+
+**Recommended Length of the Trading Season.** A quarter is one round.
+
+| Traders | Up to 30 mins | Up to an hour | Up to 2 hours |
+|---|---|---|---|
+| 2 Traders | 4 Quarters | 8 Quarters | — |
+| 3 Traders | 3 Quarters | 6 Quarters | — |
+| 4 Traders | — | 4 Quarters | 8 Quarters |
+| 5 Traders | — | 5 Quarters | 10 Quarters |
+| 6–8 Traders | 6–8 Quarters. Larger games last the same number of quarters as there are players. | | |
+
+The digital game still seats players and chooses decks as follows. These points are not part of Harvey's setup steps.
+
 - **Players.** A default match has 4 players: the human (id 100, "Colin") plus 3 AI players. A skirmish uses the human plus the chosen opponents. [A1]
 - **Seating order.** The players are shuffled into a random order. Then the starting player, set to id 100, is moved to the front. So in practice the human always sits first and goes first in round 1, and only the AI seats are shuffled. [A2]
 - **Sectors.** Every sector starts at the **Base** level (level 4). There are 7 sectors: Finance, Technology, Energy, Medicine, Retail, Real Estate and Mining. [A3]
 - **Decks.** The stock, influence and event decks are chosen by deck id. Id 1 is the standard deck, and id 0 means "no deck". If a requested deck id doesn't exist, the game falls back to deck 1. [A4]
-- **Harvey's rules:** place the sector markers on the Base Price. Shuffle each event deck separately.
+
+#### Differences from the current game
+
+Checked against BoardGame_up on `campaignStart`.
+
+- **Starting stocks.** The server deals 2 high-risk, 2 medium-risk and 1 low-risk stock, 5 cards in all (`qtyStartingHighRiskStocks = 2`, `qtyStartingMediumRiskStocks = 2`, `qtyStartingLowRiskStocks = 1`). Harvey's step 3 deals 1 high, 1 medium and 2 low, 4 cards in all. [A5]
+- **Stockbroker.** The server turns over 5 stock cards (`numberStockOnOffer = 5`). Harvey's step 4 turns over 3. [A8]
+- **Starting cash.** Each player is created with the rules cash of 10, and the opening deal adds that amount again, so each player starts with **20**. There is no first-game, Bullish or Bearish cash. Harvey's step 8 gives £15m, £10m or £5m. [A6]
+- **Corruption.** Setup step 7 gives each trader a corrupt tracker with the counter on stage 0. The server has `corruptionEnabled = false`, and nothing deals a tracker. [A22]
+- **Influence cards.** The opening deal gives each player 2 influence cards, which matches step 5 (`qtyStartingInfluenceCards = 2`). The server then deals 1 more influence card to each player at the start of every round, including round 1. Harvey's setup does not include that extra card. [A7]
+- **Round count.** The server's default is 4 rounds (`maxRounds = 4`). A skirmish or campaign level can set its own number. Harvey's table sets the length from the number of traders and the time available. For 4 traders that is 4 quarters for up to an hour, or 8 quarters for up to 2 hours. The default of 4 matches the 4-trader, up-to-an-hour row. The server does not choose the length from the table. [A31]
+- **Event decks.** Step 2 shuffles each event card deck separately. The server shuffles one filtered list of world events. The card data has both MICRO and MACRO events, and `eventDecks.json` currently lists one deck.
+- **Excess stock cards.** Step 3 puts an excess revealed stock card on the bottom of the deck. The server deals by risk quota. A card that no player can take is put on the bottom and the deal continues. If the requested risk levels are missing, the remaining cards are dealt regardless of risk.
 
 ### 2.2 The deal
 
-- **Stocks.** Each player is dealt 2 high-risk, 2 medium-risk and 1 low-risk stock, 5 stocks in all. If the deck can't supply those risk levels, the remaining cards are dealt regardless of risk. [A5]
-- **Cash.** Each player starts with the rules' cash amount (10), and the deal adds that amount again. So each player starts with **20**. [A6]
-- **Influence cards.** Each player is dealt 2 influence cards, unless the influence deck is disabled (deck id 0). [A7]
-- **Market.** 5 stock cards are turned face up as the stocks on offer (the "Stockbroker"). [A8]
-- **Harvey's rules:** deal 1 high-risk, 1 medium-risk and 2 low-risk stocks, and turn over the top 3 stock cards for the Stockbroker. Starting money is £15m for a first game, £10m for a Bullish game and £5m for a Bearish game. Each trader gets 2 influence cards.
+The deal is steps 3 to 8 of [Setup](#21-setup). The current game's deal is listed under **Differences from the current game**.
 
 ### 2.3 Round structure
 
@@ -284,16 +319,16 @@ Colin describes this level as a guaranteed win: the rat holds stocks that fall a
 4. **Fired players stay in the turn order.** Options: (a) remove fired players from the turn order; (b) let them keep playing but mark them as fired; (c) end the game when only one player remains.
 5. **Turn-only sector cards (#17).** Options: (a) reverse at turn end; (b) reverse at round end; (c) make it a game option with one of these as the default. Also: should the card be pinned to its sector on the 3D market until it expires?
 6. **TurnManager skip fixme.** When skipping an eliminated player, the code increases the round number, which shifts the rotation. Options: (a) fix it to move to the next seat without changing the round; (b) leave it, since fired players aren't removed today.
-7. **Starting stocks.** The server deals 2 high, 2 medium and 1 low. Harvey's rules say 1 high, 1 medium and 2 low. Which is right?
-8. **Starting cash.** The server gives 20 (10 plus 10). Harvey's rules give £15m, £10m or £5m depending on the game. Which is right?
-9. **Stocks on offer.** The server shows 5. Harvey's rules say 3. Which is right?
+7. **Starting stocks.** Updated: the draft setup in section 2.1 now uses Harvey's deal of 1 high, 1 medium and 2 low. The server still deals 2 high, 2 medium and 1 low. Still open: should the server be changed to match the draft setup?
+8. **Starting cash.** Updated: the draft setup now uses Harvey's amounts, £15m, £10m or £5m by game type. The server still gives 20 (10 plus 10). Still open: should the server be changed to match, and how should a digital game choose the game type?
+9. **Stocks on offer.** Updated: the draft setup now uses Harvey's 3 Stockbroker cards. The server still shows 5. Still open: should the server be changed to match the draft setup?
 10. **Selling several stocks.** Harvey's rules say several stocks may be sold, but only from one sector, all announced first. The server sells one stock at a time, with "sell again", and allows up to 10 sectors. Should the one-sector limit be enforced?
 11. **Sector bust.** The server lists bust stocks but doesn't remove them. Harvey's rules discard them, and say stocks can't bust before a player's first trade. Should bust stocks be removed, and should the first-trade protection apply?
 12. **Influence descriptions 1–4.** In `influences.json`, ids 1 and 3 (decrease) say "Increase", and ids 2 and 4 (increase) say "Decrease". The spreadsheet has them correct. Should the text be corrected to match the spreadsheet?
-13. **Corruption.** Corruption is switched off and never increases, although 16 cards are marked corrupt. Harvey's rules fire a player at 3 corruption and allow paying £5m to remove one. Options: (a) leave it off for now; (b) implement it.
+13. **Corruption.** Updated: the draft setup now includes Harvey's step 7, a corrupt tracker with the counter on stage 0. Corruption is still switched off in the server and never increases, although 16 cards are marked corrupt. Harvey's rules fire a player at 3 corruption and allow paying £5m to remove one. Still open: (a) leave scoring off for now; (b) implement it.
 14. **Level 7.** Sectors can reach level 7, but stocks have price bands only for levels 0–6. Options: (a) cap sectors at level 6; (b) add a level 7 price.
 15. **Micro event Monopoly Effect.** Harvey's rules give a Monopoly Effect on Micro events. The server has none. Options: (a) drop it; (b) add it later.
-16. **Win condition.** Options: (a) most money after N rounds; (b) first to X money; (c) most money when all stocks are sold. Should N depend on the number of players, as Harvey's length table suggests?
+16. **Win condition.** Updated: Harvey's season-length table is now in section 2.1. A quarter is one round, and the recommended length depends on the number of traders and the time available. The server default is still 4 rounds. Still open: (a) most money after N rounds; (b) first to X money; (c) most money when all stocks are sold. Should the digital game pick N from that table?
 17. **Seating shuffle.** Options: (a) keep the shuffle, with the human moved first; (b) shuffle everyone, including the human; (c) no shuffle, using the lobby order.
 18. **Level 1 rat tutorial.** Event deck 2 (events 1 and 10) is missing from the JSON, and stock deck 2 differs between the JSON and the spreadsheet. Neither event lowers a sector. Which decks and events should level 1 use, and how is the rat's loss guaranteed?
 19. **Final Macro event.** Harvey's rules draw one final Macro event before scoring. The server's game-end steps include it, but they never run. Should it be kept?
